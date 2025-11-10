@@ -1,0 +1,148 @@
+[gd_scene load_steps=7 format=3 uid="uid://dmmvwayl16dr1"]
+
+[ext_resource type="Texture2D" uid="uid://cjdadnl5sk5tx" path="res://assets/images/IMG_0430.PNG" id="1_dyvn1"]
+[ext_resource type="Script" uid="uid://c5re0whtx0c3t" path="res://assets/scripts/start_screen.gd" id="1_lb4v1"]
+[ext_resource type="Theme" uid="uid://b552fnxlpo8qv" path="res://assets/Themes/main_theme.tres" id="3_g784j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g784j"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4l6vk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j57bv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_lb4v1")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(173.12, 0)
+layout_mode = 2
+offset_left = 1.0
+offset_top = -249.0
+offset_right = 1154.0
+offset_bottom = 904.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_dyvn1")
+expand_mode = 4
+
+[node name="VBoxContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 1151.0
+offset_bottom = 905.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+offset_top = 23.0
+offset_right = 1146.0
+offset_bottom = 296.0
+
+[node name="TitleLabel" type="RichTextLabel" parent="VBoxContainer/CenterContainer"]
+custom_minimum_size = Vector2(531.89, 123.515)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_g784j")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/normal_font_size = 93
+theme_override_styles/fill = SubResource("StyleBoxFlat_g784j")
+theme_override_styles/background = SubResource("StyleBoxFlat_4l6vk")
+theme_override_styles/normal = SubResource("StyleBoxFlat_j57bv")
+bbcode_enabled = true
+text = "Picnic Panic"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="CenterContainer" parent="VBoxContainer"]
+layout_mode = 2
+offset_top = 205.0
+offset_right = 1146.0
+offset_bottom = 727.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="StartButton" type="Button" parent="VBoxContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(270, 65)
+layout_mode = 2
+theme = ExtResource("3_g784j")
+
+[node name="StartRichTextLabel" type="RichTextLabel" parent="VBoxContainer/GridContainer/VBoxContainer/StartButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 265.0
+offset_bottom = 62.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font_size=45]Start"
+horizontal_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(270, 65)
+layout_mode = 2
+theme = ExtResource("3_g784j")
+
+[node name="SettingsRichTextLabel" type="RichTextLabel" parent="VBoxContainer/GridContainer/VBoxContainer/SettingsButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 265.0
+offset_bottom = 61.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font_size=45]Settings"
+horizontal_alignment = 1
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(270, 65)
+layout_mode = 2
+theme = ExtResource("3_g784j")
+
+[node name="CreditsRichTextLabel" type="RichTextLabel" parent="VBoxContainer/GridContainer/VBoxContainer/CreditsButton"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 265.0
+offset_bottom = 62.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font_size=45]Credits"
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="VBoxContainer/GridContainer/VBoxContainer"]
+custom_minimum_size = Vector2(270, 65)
+layout_mode = 2
+theme = ExtResource("3_g784j")
+
+[node name="QuitRichTextLabel" type="RichTextLabel" parent="VBoxContainer/GridContainer/VBoxContainer/QuitButton"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 265.0
+offset_bottom = 62.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font_size=45]Quit"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/GridContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/GridContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

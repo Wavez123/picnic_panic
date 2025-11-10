@@ -1,0 +1,33 @@
+[gd_resource type="Theme" load_steps=5 format=3 uid="uid://b552fnxlpo8qv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlsl7"]
+bg_color = Color(0.745774, 0.686623, 0.312396, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_obc0c"]
+bg_color = Color(0.787761, 0.516174, 0.515312, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.377919, 0.377919, 0.377919, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oujr8"]
+bg_color = Color(0.933333, 0.145098, 0.188235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlfw0"]
+bg_color = Color(0.788235, 0.517647, 0.513726, 0.705882)
+
+[resource]
+Button/styles/hover = SubResource("StyleBoxFlat_nlsl7")
+Button/styles/normal = SubResource("StyleBoxFlat_obc0c")
+Button/styles/pressed = SubResource("StyleBoxFlat_oujr8")
+PanelContainer/styles/panel = null
+RichTextLabel/styles/background = SubResource("StyleBoxFlat_xlfw0")
+RichTextLabel/styles/fill = SubResource("StyleBoxFlat_xlfw0")
+RichTextLabel/styles/normal = SubResource("StyleBoxFlat_xlfw0")

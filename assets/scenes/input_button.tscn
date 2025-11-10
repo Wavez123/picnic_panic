@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://bj2ltset6lkld"]
+
+[ext_resource type="FontFile" uid="uid://dds2gfn1ibyuu" path="res://assets/fonts/Delius-Regular.ttf" id="1_gshgp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_msdqm"]
+bg_color = Color(1, 1, 1, 0.490196)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_le0mo"]
+bg_color = Color(0, 0, 0, 0.490196)
+
+[node name="InputButton" type="Button"]
+custom_minimum_size = Vector2(0, 18)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+focus_mode = 0
+theme_override_styles/hover = SubResource("StyleBoxFlat_msdqm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_msdqm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_le0mo")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="LabelAction" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gshgp")
+theme_override_font_sizes/font_size = 12
+text = "Action Name"
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="LabelInput" type="Label" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_gshgp")
+theme_override_font_sizes/font_size = 12
+text = "Input Key"
+vertical_alignment = 1
